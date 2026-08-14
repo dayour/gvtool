@@ -1,0 +1,460 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://guidance-video-tools/schema/ktv.v1.schema.json",
+  "title": "KTV Unified Object Model (ktv/v1)",
+  "description": "Single envelope schema for every object in the KT Video (Guidance Video Tools) suite. Every artifact - data-plane job specs and control-plane resources - is a KtvDocument with apiVersion, kind, metadata, spec, and status. Data-plane kinds are grounded in the current code; control-plane kinds (Tool, Agent, Session, Iteration, Loop, McpServer, A2AContract, ApiGateway) are the proposed unification layer.",
+  "type": "object",
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "properties": {
+    "apiVersion": { "const": "ktv/v1" },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "SanitizeJob",
+        "ClipExtractionJob",
+        "CreatorScript",
+        "TechnicalExplainer",
+        "WebWalkthrough",
+        "LearningSeries",
+        "Template",
+        "Demo",
+        "Tool",
+        "Agent",
+        "Session",
+        "Iteration",
+        "Loop",
+        "McpServer",
+        "A2AContract",
+        "ApiGateway"
+      ]
+    },
+    "metadata": { "$ref": "#/$defs/metadata" },
+    "spec": { "type": "object" },
+    "status": { "$ref": "#/$defs/status" }
+  },
+  "allOf": [
+    { "if": { "properties": { "kind": { "const": "SanitizeJob" } } }, "then": { "properties": { "spec": { "$ref": "#/$defs/sanitizeSpec" } } } },
+    { "if": { "properties": { "kind": { "const": "ClipExtractionJob" } } }, "then": { "properties": { "spec": { "$ref": "#/$defs/clipExtractionSpec" } } } },
+    { "if": { "properties": { "kind": { "const": "CreatorScript" } } }, "then": { "properties": { "spec": { "$ref": "#/$defs/creatorSpec" } } } },
+    { "if": { "properties": { "kind": { "const": "TechnicalExplainer" } } }, "then": { "properties": { "spec": { "$ref": "#/$defs/creatorSpec" } } } },
+    { "if": { "properties": { "kind": { "const": "WebWalkthrough" } } }, "then": { "properties": { "spec": { "$ref": "#/$defs/walkthroughSpec" } } } },
+    { "if": { "properties": { "kind": { "const": "LearningSeries" } } }, "then": { "properties": { "spec": { "$ref": "#/$defs/learningSeriesSpec" } } } },
+    { "if": { "properties": { "kind": { "const": "Template" } } }, "then": { "properties": { "spec": { "$ref": "#/$defs/templateSpec" } } } },
+    { "if": { "properties": { "kind": { "const": "Demo" } } }, "then": { "properties": { "spec": { "$ref": "#/$defs/demoSpec" } } } },
+    { "if": { "properties": { "kind": { "const": "Tool" } } }, "then": { "properties": { "spec": { "$ref": "#/$defs/toolSpec" } } } },
+    { "if": { "properties": { "kind": { "const": "Agent" } } }, "then": { "properties": { "spec": { "$ref": "#/$defs/agentSpec" } } } },
+    { "if": { "properties": { "kind": { "const": "Session" } } }, "then": { "properties": { "spec": { "$ref": "#/$defs/sessionSpec" } } } },
+    { "if": { "properties": { "kind": { "const": "Iteration" } } }, "then": { "properties": { "spec": { "$ref": "#/$defs/iterationSpec" } } } },
+    { "if": { "properties": { "kind": { "const": "Loop" } } }, "then": { "properties": { "spec": { "$ref": "#/$defs/loopSpec" } } } },
+    { "if": { "properties": { "kind": { "const": "McpServer" } } }, "then": { "properties": { "spec": { "$ref": "#/$defs/mcpServerSpec" } } } },
+    { "if": { "properties": { "kind": { "const": "A2AContract" } } }, "then": { "properties": { "spec": { "$ref": "#/$defs/a2aContractSpec" } } } },
+    { "if": { "properties": { "kind": { "const": "ApiGateway" } } }, "then": { "properties": { "spec": { "$ref": "#/$defs/apiGatewaySpec" } } } }
+  ],
+  "$defs": {
+    "metadata": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "description": "Stable slug/identifier." },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "owner": { "type": "string", "description": "User or agent that owns the object (e.g. KarimaKT)." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "labels": { "type": "object", "additionalProperties": { "type": "string" } },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "sessionRef": { "type": "string", "description": "id of the owning Session, when produced inside one." }
+      }
+    },
+    "status": {
+      "type": "object",
+      "description": "Runtime state appended by tools; never authored by hand.",
+      "properties": {
+        "phase": {
+          "type": "string",
+          "enum": ["draft", "reviewed", "rendered", "validated", "published", "failed"],
+          "description": "Position in the draft -> review -> iterate -> render -> validate -> publish loop."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["audit", "render"],
+          "description": "Execution mode that produced this status. audit = ffmpeg-free plan; render = real media."
+        },
+        "outcome": {
+          "type": "string",
+          "enum": ["pending", "passed", "needs_changes", "failed"],
+          "description": "Review/run outcome, orthogonal to phase."
+        },
+        "validation": {
+          "type": "string",
+          "enum": ["none", "plan_validated", "media_validated"],
+          "description": "Validation depth. audit reaches plan_validated; render reaches media_validated."
+        },
+        "artifacts": { "type": "array", "items": { "$ref": "#/$defs/artifact" } },
+        "reviews": { "type": "array", "items": { "$ref": "#/$defs/reviewPass" } },
+        "iteration": { "type": "integer", "minimum": 0 },
+        "mediaSummary": { "$ref": "#/$defs/mediaSummary" },
+        "errors": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+
+    "mediaSource": {
+      "type": "object",
+      "description": "An input recording plus optional transcript and assets.",
+      "properties": {
+        "video": { "type": "string", "description": "Path/URL to source recording." },
+        "vtt": { "type": "string", "description": "WebVTT transcript path." },
+        "assets": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "renderSettings": {
+      "type": "object",
+      "description": "Shared output controls used by the validated media pipeline.",
+      "properties": {
+        "resolution": { "type": "string", "pattern": "^[0-9]{3,5}x[0-9]{3,5}$", "default": "1920x1080" },
+        "fps": { "type": "integer", "default": 30 },
+        "crf": { "type": "integer", "default": 22, "description": "x264 quality; clip extractor defaults to 20." },
+        "audio_enhance": { "type": "boolean", "default": true },
+        "voice": { "type": "string", "default": "en-US-AriaNeural" },
+        "voice_rate": { "type": "string", "default": "+0%" },
+        "voice_pitch": { "type": "string", "default": "+0Hz" },
+        "background_music": { "type": "string" },
+        "music_volume": { "type": "number", "default": 0.15 },
+        "music_mood": { "type": "string" },
+        "font": { "type": "string", "default": "Segoe UI" },
+        "font_bold": { "type": "string", "default": "Segoe UI Bold" }
+      }
+    },
+    "rect": {
+      "type": "object",
+      "required": ["x", "y", "w", "h"],
+      "description": "A visual mask region (maps to meeting_editor.Rect).",
+      "properties": {
+        "x": { "type": "integer" },
+        "y": { "type": "integer" },
+        "w": { "type": "integer" },
+        "h": { "type": "integer" },
+        "label": { "type": "string" }
+      }
+    },
+    "scene": {
+      "type": "object",
+      "description": "A timeline unit for CreatorScript / TechnicalExplainer (maps to video_creator.Scene).",
+      "properties": {
+        "visual": { "type": "string", "enum": ["slide", "image", "video", "blank"], "default": "slide" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "bullets": { "type": "array", "items": { "type": "string" } },
+        "narration": { "type": "string" },
+        "image": { "type": "string" },
+        "video": { "type": "string" },
+        "duration": { "type": "number", "default": 0, "description": "0 = auto from narration length." },
+        "transition": { "type": "string", "enum": ["fade", "cut", "crossfade"], "default": "fade" },
+        "transition_duration": { "type": "number", "default": 0.5 },
+        "background": { "type": "string", "default": "#1a1a2e" },
+        "text_color": { "type": "string", "default": "#ffffff" },
+        "accent_color": { "type": "string", "default": "#4fc3f7" },
+        "icon": { "type": "string" },
+        "animation": { "type": "string", "enum": ["fade_in", "slide_up", "typewriter", "none"], "default": "fade_in" }
+      }
+    },
+    "segment": {
+      "type": "object",
+      "description": "A keep range for SanitizeJob (start/end in source seconds).",
+      "required": ["start", "end"],
+      "properties": {
+        "start": { "type": "number" },
+        "end": { "type": "number" }
+      }
+    },
+    "layoutOverride": {
+      "type": "object",
+      "properties": {
+        "segment": { "type": "integer", "description": "Segment index this override applies to." },
+        "masks": { "type": "array", "items": { "$ref": "#/$defs/rect" } }
+      }
+    },
+    "clip": {
+      "type": "object",
+      "description": "An intentional publishable clip (maps to clip_extractor.ClipSpec).",
+      "required": ["title", "start", "end"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "start": { "type": "number" },
+        "end": { "type": "number" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "manual": { "type": "boolean", "default": false },
+        "tags": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "walkthroughStep": {
+      "type": "object",
+      "description": "A guided browser step (maps to web_walkthrough actions).",
+      "required": ["label", "action"],
+      "properties": {
+        "label": { "type": "string" },
+        "action": {
+          "type": "string",
+          "description": "goto | wait | pause | scroll:<fraction|y> | click:<text>"
+        },
+        "narration": { "type": "string" },
+        "screenshot": { "type": "string" }
+      }
+    },
+    "reviewPass": {
+      "type": "object",
+      "description": "One human/agent review pass (maps to *.review.json entries).",
+      "required": ["pass", "status"],
+      "properties": {
+        "pass": { "type": "string", "description": "e.g. 'pass 1 - orientation'." },
+        "status": { "type": "string", "enum": ["passed", "failed", "needs_changes"] },
+        "viewer_question": { "type": "string" },
+        "result": { "type": "string" }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "required": ["path", "type"],
+      "properties": {
+        "path": { "type": "string" },
+        "type": { "type": "string", "enum": ["video", "clip", "contact_sheet", "thumbnail", "report", "mermaid", "image"] },
+        "validated": { "type": "boolean" }
+      }
+    },
+    "mediaSummary": {
+      "type": "object",
+      "description": "ffprobe validation result (maps to media_pipeline.media_summary).",
+      "properties": {
+        "duration": { "type": "number" },
+        "has_video": { "type": "boolean" },
+        "has_audio": { "type": "boolean" },
+        "video_codec": { "type": "string" },
+        "audio_codec": { "type": "string" }
+      }
+    },
+
+    "sanitizeSpec": {
+      "type": "object",
+      "required": ["source", "keep_speakers"],
+      "properties": {
+        "template": { "type": "string", "description": "Name of a Template kind to merge defaults from." },
+        "source": { "$ref": "#/$defs/mediaSource" },
+        "keep_speakers": { "type": "array", "items": { "type": "string" } },
+        "segments": { "type": "array", "items": { "$ref": "#/$defs/segment" } },
+        "layout_overrides": { "type": "array", "items": { "$ref": "#/$defs/layoutOverride" } },
+        "render": { "$ref": "#/$defs/renderSettings" },
+        "disturbance_detection": {
+          "type": "object",
+          "properties": {
+            "admin_patterns": { "type": "array", "items": { "type": "string" } },
+            "reaction_patterns": { "type": "array", "items": { "type": "string" } },
+            "standalone_admin_patterns": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "output": { "type": "string", "default": "output.mp4" }
+      }
+    },
+    "clipExtractionSpec": {
+      "type": "object",
+      "required": ["source", "clips"],
+      "properties": {
+        "source": { "$ref": "#/$defs/mediaSource" },
+        "clips": { "type": "array", "items": { "$ref": "#/$defs/clip" } },
+        "render": { "$ref": "#/$defs/renderSettings" },
+        "output_dir": { "type": "string" }
+      }
+    },
+    "creatorSpec": {
+      "type": "object",
+      "required": ["scenes"],
+      "description": "Shared by CreatorScript and TechnicalExplainer (same renderer).",
+      "properties": {
+        "title": { "type": "string" },
+        "resolution": { "type": "string", "default": "1920x1080" },
+        "fps": { "type": "integer", "default": 30 },
+        "voice": { "type": "string" },
+        "voice_rate": { "type": "string" },
+        "voice_pitch": { "type": "string" },
+        "background_music": { "type": "string" },
+        "music_volume": { "type": "number" },
+        "music_mood": { "type": "string" },
+        "font": { "type": "string" },
+        "font_bold": { "type": "string" },
+        "scenes": { "type": "array", "items": { "$ref": "#/$defs/scene" } }
+      }
+    },
+    "walkthroughSpec": {
+      "type": "object",
+      "required": ["url", "steps"],
+      "properties": {
+        "title": { "type": "string" },
+        "url": { "type": "string" },
+        "max_screen_seconds": { "type": "number", "default": 4.0 },
+        "voice": { "type": "string" },
+        "steps": { "type": "array", "items": { "$ref": "#/$defs/walkthroughStep" } }
+      }
+    },
+    "learningSeriesSpec": {
+      "type": "object",
+      "required": ["series", "parts"],
+      "properties": {
+        "series": { "type": "string" },
+        "rendered": { "type": "boolean", "default": false },
+        "parts": {
+          "type": "array",
+          "description": "Each part is a CreatorScript-shaped object plus its source/mermaid.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": { "type": "string" },
+              "script": { "type": "string" },
+              "video": { "type": "string" },
+              "mermaid": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "templateSpec": {
+      "type": "object",
+      "description": "Reusable defaults merged into a job (maps to sanitizer/templates/*.yaml).",
+      "properties": {
+        "description": { "type": "string" },
+        "settings": {
+          "type": "object",
+          "properties": {
+            "crf": { "type": "integer" },
+            "audio_enhance": { "type": "boolean" },
+            "disturbance_detection": { "$ref": "#/$defs/sanitizeSpec/properties/disturbance_detection" }
+          }
+        }
+      }
+    },
+    "demoSpec": {
+      "type": "object",
+      "description": "A gallery entry (maps to test/demo_manifest.yaml demos[]).",
+      "properties": {
+        "kind": { "type": "string", "description": "Producing tool kind: creator | sanitizer | clip extraction | technical explainer | web walkthrough." },
+        "tool": { "type": "string" },
+        "topic": { "type": "string" },
+        "status": { "type": "string" },
+        "production_status": { "type": "string", "enum": ["final", "test", "draft"] },
+        "featured": { "type": "boolean" },
+        "front_page": { "type": "boolean" },
+        "created_video": { "type": "boolean" },
+        "media": { "type": "string" },
+        "video": { "type": "string" },
+        "config": { "type": "string", "description": "Path to the producing KtvDocument/spec." },
+        "source": { "type": "string" },
+        "thumbnail": { "type": "string" },
+        "supporting_assets": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+
+    "toolSpec": {
+      "type": "object",
+      "description": "PROPOSED. Formal descriptor for one of the four workflows + walkthrough/series.",
+      "required": ["name", "produces"],
+      "properties": {
+        "name": { "type": "string" },
+        "entrypoint": { "type": "string", "description": "CLI/module entry, e.g. sanitizer/sanitize.py." },
+        "acceptsKind": { "type": "array", "items": { "type": "string" }, "description": "KtvDocument kinds this tool consumes." },
+        "produces": { "type": "array", "items": { "type": "string" }, "description": "Artifact types produced." },
+        "inputSchemaRef": { "type": "string" },
+        "deterministic": { "type": "boolean", "default": true },
+        "auditMode": { "type": "boolean", "default": true, "description": "Supports dry-run audit before render." },
+        "mcpToolName": { "type": "string", "description": "Name exposed if surfaced over MCP." }
+      }
+    },
+    "agentSpec": {
+      "type": "object",
+      "description": "PROPOSED. Agent that drives Tools via skills.",
+      "properties": {
+        "role": { "type": "string", "enum": ["planner", "author", "reviewer", "renderer", "publisher"] },
+        "skills": { "type": "array", "items": { "type": "string" }, "description": "skills/*.md the agent uses." },
+        "tools": { "type": "array", "items": { "type": "string" }, "description": "Tool ids the agent may call." },
+        "model": { "type": "string" },
+        "handoffTo": { "type": "array", "items": { "type": "string" }, "description": "Agent ids for A2A handoff." }
+      }
+    },
+    "sessionSpec": {
+      "type": "object",
+      "description": "PROPOSED. Durable workspace tying an owner to projects, iterations and reviews.",
+      "properties": {
+        "owner": { "type": "string" },
+        "projects": { "type": "array", "items": { "type": "string" }, "description": "KtvDocument ids in scope." },
+        "activeLoop": { "type": "string", "description": "Loop id currently executing." },
+        "state": { "type": "string", "enum": ["open", "in_review", "blocked", "closed"] }
+      }
+    },
+    "iterationSpec": {
+      "type": "object",
+      "description": "PROPOSED. One versioned attempt within a Session.",
+      "required": ["target", "version"],
+      "properties": {
+        "target": { "type": "string", "description": "KtvDocument id being iterated." },
+        "version": { "type": "integer", "minimum": 1 },
+        "parentVersion": { "type": "integer" },
+        "changeSummary": { "type": "string" },
+        "review": { "type": "array", "items": { "$ref": "#/$defs/reviewPass" } },
+        "accepted": { "type": "boolean" }
+      }
+    },
+    "loopSpec": {
+      "type": "object",
+      "description": "PROPOSED. Orchestration of the review-first lifecycle.",
+      "required": ["stages"],
+      "properties": {
+        "type": { "type": "string", "enum": ["production", "maker_value", "evidence"], "default": "production" },
+        "stages": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["draft", "review", "iterate", "render", "validate", "publish", "learn"] },
+          "default": ["draft", "review", "iterate", "render", "validate", "publish"]
+        },
+        "exitCriteria": { "type": "string", "description": "e.g. all review passes 'passed' and mediaSummary validated." },
+        "maxIterations": { "type": "integer", "default": 5 }
+      }
+    },
+    "mcpServerSpec": {
+      "type": "object",
+      "description": "PROPOSED. Exposes KTV tools as MCP tools.",
+      "properties": {
+        "transport": { "type": "string", "enum": ["stdio", "http", "sse"], "default": "stdio" },
+        "exposes": { "type": "array", "items": { "type": "string" }, "description": "Tool ids surfaced as MCP tools." },
+        "resources": { "type": "array", "items": { "type": "string" }, "description": "Gallery/manifest resources exposed read-only." }
+      }
+    },
+    "a2aContractSpec": {
+      "type": "object",
+      "description": "PROPOSED. Agent-to-agent handoff contract.",
+      "properties": {
+        "from": { "type": "string" },
+        "to": { "type": "string" },
+        "payloadKind": { "type": "string", "description": "KtvDocument kind exchanged (e.g. CreatorScript)." },
+        "expectation": { "type": "string", "description": "e.g. reviewer returns status.reviews populated." }
+      }
+    },
+    "apiGatewaySpec": {
+      "type": "object",
+      "description": "PROPOSED. APIM facade in front of tool/render services.",
+      "properties": {
+        "basePath": { "type": "string" },
+        "routes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "method": { "type": "string" },
+              "path": { "type": "string" },
+              "tool": { "type": "string" },
+              "auth": { "type": "string", "enum": ["none", "key", "entra"] }
+            }
+          }
+        },
+        "rateLimit": { "type": "string" }
+      }
+    }
+  }
+}

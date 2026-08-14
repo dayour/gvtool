@@ -1,0 +1,29 @@
+{
+  "name": "gvtool",
+  "version": "3.1.0",
+  "private": true,
+  "description": "KT Video Production Suite: sanitizer, clip extractor, demo video creator, and technical explainer workflows.",
+  "main": "index.js",
+  "directories": {
+    "example": "examples",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "python test/smoke_media_pipeline.py"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dayour/gvtool.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/dayour/gvtool/issues"
+  },
+  "homepage": "https://github.com/dayour/gvtool#readme",
+  "devDependencies": {
+    "pptxgenjs": "^4.0.1"
+  }
+}

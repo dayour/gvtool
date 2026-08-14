@@ -1,0 +1,68 @@
+# Video/audio files
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.wav
+*.mp3
+*.aac
+*.m4a
+
+# Temp/working files
+_edit_temp*/
+_tmp_*
+_verify_*
+*.png
+!assets/*.png
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# JavaScript
+node_modules/
+
+# Project outputs
+output/
+input/
+examples/ai_drafts/
+examples/physics_k1/
+examples/**/_staging/
+to-delete-review/
+
+# Curated demo/test gallery media that should ship with the video hub
+!examples/better_demos/*.mp4
+!examples/better_demos/*.png
+!examples/better_demos/clips/
+!examples/better_demos/clips/*.mp4
+!examples/web_walkthroughs/*.mp4
+!examples/web_walkthroughs/screens/
+!examples/web_walkthroughs/screens/*.png
+!examples/learning_series/evaluating_agents/*.mp4
+!examples/learning_series/evaluating_agents/assets/
+!examples/learning_series/evaluating_agents/assets/**/*.png
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Transcripts (may contain PII)
+*.vtt
+*.srt
+
+# User project configs (keep examples, not personal projects)
+*_project.yaml
+!examples/*_project.yaml

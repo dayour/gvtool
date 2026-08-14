@@ -1,0 +1,319 @@
+demos:
+- id: cat-video-tools-demo-creator-overview
+  title: Introducing Demo Video Creator
+  kind: creator
+  status: better demo - generated
+  created_video: true
+  production_status: final
+  featured: true
+  front_page: true
+  tool: Demo Video Creator
+  topic: Product demo creation
+  thumbnail: examples/better_demos/creator_decision_review_demo-contact-sheet.png
+  media: examples/better_demos/creator_decision_review_demo.mp4
+  config: examples/better_demos/creator_decision_review_demo.yaml
+  description: Viewer-facing overview of Demo Video Creator. It shows how a reviewed
+    script and silent raw walkthrough footage become a narrated, validated product
+    demo without exposing internal skill todos or arbitrary timing rules.
+  supporting_assets:
+  - examples/web_walkthroughs/cat-video-tools-portal-walkthrough-raw.mp4
+  - examples/web_walkthroughs/cat-video-tools-portal-walkthrough-raw.description.yaml
+  - examples/web_walkthroughs/cat-video-tools-portal-walkthrough-raw.walkthrough.yaml
+  tags:
+  - demo-video-creator
+  - better-demo
+  - app-overview
+  - web-walkthrough
+  - validated
+  - viewer-facing
+- title: Introducing Meeting Sanitizer
+  kind: sanitizer
+  status: better demo - generated
+  created_video: true
+  production_status: final
+  featured: true
+  front_page: true
+  tool: Meeting Sanitizer
+  topic: Privacy-safe meeting cleanup
+  thumbnail: examples/better_demos/sanitizer_review_first_demo-contact-sheet.png
+  media: examples/better_demos/sanitizer_review_first_demo.mp4
+  config: examples/better_demos/sanitizer_review_first_demo.yaml
+  description: 'See the review-first workflow for preparing meeting recordings: planned
+    cuts, speaker preservation, non-presenter masking, title/end cards, and output
+    validation.'
+  tags:
+  - sanitizer
+  - better-demo
+  - app-overview
+  - privacy
+  - review-first
+- title: Introducing Clip Extractor
+  kind: clip extraction
+  status: better demo - generated
+  created_video: true
+  production_status: final
+  featured: true
+  front_page: true
+  tool: Clip Extractor
+  topic: Publishable clip extraction
+  thumbnail: examples/better_demos/clip_extractor_publishable_demo-contact-sheet.png
+  media: examples/better_demos/clip_extractor_publishable_demo.mp4
+  config: examples/better_demos/clip_extractor_publishable_demo.yaml
+  description: Watch how a long recording becomes short, intentional clips with explicit
+    ranges, titles, clean re-encoding, normalized audio, and media validation.
+  tags:
+  - clip-extractor
+  - better-demo
+  - app-overview
+  - publishable
+  - validated
+- title: Introducing Technical Explainer Studio
+  kind: technical explainer
+  status: better demo - generated
+  created_video: true
+  production_status: final
+  featured: true
+  front_page: true
+  example: false
+  tool: Technical Explainer Studio
+  topic: Source-grounded technical teaching
+  thumbnail: examples/better_demos/technical_explainer_studio_demo-contact-sheet.png
+  media: examples/better_demos/technical_explainer_studio_demo.mp4
+  config: examples/better_demos/technical_explainer_studio_demo.yaml
+  description: See how the app turns a hard technical topic into a source-grounded
+    teaching plan using user framing, Learn docs, local assets, self-critique, and
+    an editable storyboard.
+  tags:
+  - technical-explainer
+  - better-demo
+  - app-overview
+  - advisory
+  - understanding
+- id: tool-test-creator-overview-clip
+  title: 'Tool test: Demo Video Creator overview'
+  kind: creator
+  status: tool test clip - generated
+  created_video: true
+  production_status: test
+  featured: false
+  tool: Demo Video Creator
+  topic: Product demo creation
+  media: examples/better_demos/clips/creator-video-creator-overview.mp4
+  config: examples/better_demos/creator_decision_review_demo.yaml
+  description: Short test clip validating the Demo Video Creator overview scene.
+  tags:
+  - demo-video-creator
+  - test-clip
+  - created-video-library
+- id: tool-test-creator-script-to-video
+  title: 'Tool test: Structured script to video'
+  kind: creator
+  status: tool test clip - generated
+  created_video: true
+  production_status: test
+  featured: false
+  tool: Demo Video Creator
+  topic: Script-to-video rendering
+  media: examples/better_demos/clips/creator-structured-script-to-video.mp4
+  config: examples/better_demos/creator_decision_review_demo.yaml
+  description: Test clip for converting a reviewed YAML script into a narrated demo scene.
+  tags:
+  - demo-video-creator
+  - yaml
+  - test-clip
+- id: tool-test-creator-validated-output
+  title: 'Tool test: Validated video output'
+  kind: creator
+  status: tool test clip - generated
+  created_video: true
+  production_status: test
+  featured: false
+  tool: Demo Video Creator
+  topic: Media validation
+  media: examples/better_demos/clips/creator-validated-video-output.mp4
+  config: examples/better_demos/creator_decision_review_demo.yaml
+  description: Test clip showing the final validation gate for rendered demo videos.
+  tags:
+  - demo-video-creator
+  - validation
+  - test-clip
+- id: tool-test-sanitizer-overview
+  title: 'Tool test: Meeting Sanitizer overview'
+  kind: sanitizer
+  status: tool test clip - generated
+  created_video: true
+  production_status: test
+  featured: false
+  tool: Meeting Sanitizer
+  topic: Privacy-safe meeting cleanup
+  media: examples/better_demos/clips/sanitizer-meeting-sanitizer-overview.mp4
+  config: examples/better_demos/sanitizer_review_first_demo.yaml
+  description: Short test clip validating the Meeting Sanitizer overview scene.
+  tags:
+  - meeting-sanitizer
+  - test-clip
+  - review-first
+- id: tool-test-sanitizer-review-before-render
+  title: 'Tool test: Review before render'
+  kind: sanitizer
+  status: tool test clip - generated
+  created_video: true
+  production_status: test
+  featured: false
+  tool: Meeting Sanitizer
+  topic: Review gates
+  media: examples/better_demos/clips/sanitizer-review-before-render.mp4
+  config: examples/better_demos/sanitizer_review_first_demo.yaml
+  description: Test clip focused on sanitizer review gates before final rendering.
+  tags:
+  - meeting-sanitizer
+  - review-first
+  - test-clip
+- id: tool-test-clip-extractor-overview
+  title: 'Tool test: Clip Extractor overview'
+  kind: clip extraction
+  status: tool test clip - generated
+  created_video: true
+  production_status: test
+  featured: false
+  tool: Clip Extractor
+  topic: Publishable clip extraction
+  media: examples/better_demos/clips/clip-clip-extractor-overview.mp4
+  config: examples/better_demos/clip_extractor_publishable_demo.yaml
+  description: Short test clip validating the Clip Extractor overview scene.
+  tags:
+  - clip-extractor
+  - test-clip
+  - publishable
+- id: tool-test-clip-extractor-workflow
+  title: 'Tool test: Publishable clip workflow'
+  kind: clip extraction
+  status: tool test clip - generated
+  created_video: true
+  production_status: test
+  featured: false
+  tool: Clip Extractor
+  topic: Publishable clip workflow
+  media: examples/better_demos/clips/clip-publishable-clip-workflow.mp4
+  config: examples/better_demos/clip_extractor_publishable_demo.yaml
+  description: Test clip for intentional ranges, titles, categories, and clean output validation.
+  tags:
+  - clip-extractor
+  - ranges
+  - test-clip
+- id: tool-test-technical-overview
+  title: 'Tool test: Technical Explainer overview'
+  kind: technical explainer
+  status: tool test clip - generated
+  created_video: true
+  production_status: test
+  featured: false
+  tool: Technical Explainer Studio
+  topic: Source-grounded technical teaching
+  media: examples/better_demos/clips/technical-technical-explainer-overview.mp4
+  config: examples/better_demos/technical_explainer_studio_demo.yaml
+  description: Short test clip validating the Technical Explainer Studio overview scene.
+  tags:
+  - technical-explainer
+  - test-clip
+  - teaching
+- id: tool-test-technical-confusion-to-clarity
+  title: 'Tool test: Confusion to clarity'
+  kind: technical explainer
+  status: tool test clip - generated
+  created_video: true
+  production_status: test
+  featured: false
+  tool: Technical Explainer Studio
+  topic: Misunderstanding correction
+  media: examples/better_demos/clips/technical-confusion-to-clarity.mp4
+  config: examples/better_demos/technical_explainer_studio_demo.yaml
+  description: Test clip for transforming a confusing technical topic into a viewer-centered explanation.
+  tags:
+  - technical-explainer
+  - learning-design
+  - test-clip
+- id: tool-test-video-hub-guided-tour
+  title: 'Tool test: Video Hub guided tour'
+  kind: web walkthrough
+  status: web walkthrough - generated
+  tool: Demo Video Creator
+  topic: Guided web tour capture
+  media: examples/web_walkthroughs/cat-video-tools-portal-walkthrough-narrated.mp4
+  config: examples/web_walkthroughs/cat-video-tools-portal-walkthrough-narrated.walkthrough.yaml
+  description: Generated guided tour of the Video Hub UI, kept as a Demo Video Creator test asset.
+  tags:
+  - video-hub
+  - web-walkthrough
+  - test-clip
+- id: evaluation-learning-series-part-1
+  title: 'Standalone course video: Evaluating agents - Part 1: Start with value'
+  status: standalone learning series - evaluating agents (generated)
+  source: examples/learning_series/evaluating_agents/part_01.yaml
+  video: examples/learning_series/evaluating_agents/part_01_start_with_value.mp4
+  description: A maker's first evaluation job is deciding what V1 is allowed to be
+  tags:
+  - standalone-video
+  - follow-along
+  - learning-series
+  - copilot-studio
+  - evaluation
+  - mermaid-style
+  - KarimaKT
+- id: evaluation-learning-series-part-2
+  title: 'Standalone course video: Evaluating agents - Part 2: Starter test set'
+  status: standalone learning series - evaluating agents (generated)
+  source: examples/learning_series/evaluating_agents/part_02.yaml
+  video: examples/learning_series/evaluating_agents/part_02_starter_test_set.mp4
+  description: Turn stakeholder hopes into concrete rows a maker can design against
+  tags:
+  - standalone-video
+  - follow-along
+  - learning-series
+  - copilot-studio
+  - evaluation
+  - mermaid-style
+  - KarimaKT
+- id: evaluation-learning-series-part-3
+  title: 'Standalone course video: Evaluating agents - Part 3: Target readiness'
+  status: standalone learning series - evaluating agents (generated)
+  source: examples/learning_series/evaluating_agents/part_03.yaml
+  video: examples/learning_series/evaluating_agents/part_03_target_readiness.mp4
+  description: Use generated volume, rubrics, and blind sets to make tradeoffs visible
+  tags:
+  - standalone-video
+  - follow-along
+  - learning-series
+  - copilot-studio
+  - evaluation
+  - mermaid-style
+  - KarimaKT
+- id: evaluation-learning-series-part-4
+  title: 'Standalone course video: Evaluating agents - Part 4: Live analytics'
+  status: standalone learning series - evaluating agents (generated)
+  source: examples/learning_series/evaluating_agents/part_04.yaml
+  video: examples/learning_series/evaluating_agents/part_04_live_analytics.mp4
+  description: After launch, production sessions become the next test design surface
+  tags:
+  - standalone-video
+  - follow-along
+  - learning-series
+  - copilot-studio
+  - evaluation
+  - mermaid-style
+  - KarimaKT
+- id: evaluation-learning-series-part-5
+  title: 'Standalone course video: Evaluating agents - Part 5: Operationalize quality'
+  status: standalone learning series - evaluating agents (generated)
+  source: examples/learning_series/evaluating_agents/part_05.yaml
+  video: examples/learning_series/evaluating_agents/part_05_operationalize_quality.mp4
+  description: Choose single-turn or multi-turn tests, stack graders, and automate
+    only after the signal is trusted
+  tags:
+  - standalone-video
+  - follow-along
+  - learning-series
+  - copilot-studio
+  - evaluation
+  - mermaid-style
+  - KarimaKT

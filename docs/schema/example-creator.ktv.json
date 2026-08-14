@@ -1,0 +1,44 @@
+{
+  "apiVersion": "ktv/v1",
+  "kind": "CreatorScript",
+  "metadata": {
+    "id": "creator-feature-overview",
+    "title": "Video Creator - Narrated Explainers",
+    "owner": "KarimaKT",
+    "tags": ["demo-video-creator", "app-overview"],
+    "sessionRef": "sess-2026-06-12-karima"
+  },
+  "spec": {
+    "title": "Video Creator - Narrated Explainers",
+    "resolution": "1920x1080",
+    "fps": 30,
+    "voice": "en-US-AndrewNeural",
+    "voice_rate": "+8%",
+    "scenes": [
+      {
+        "title": "Video Creator",
+        "subtitle": "Narrated explainers from structured scenes",
+        "visual": "slide",
+        "background": "#0f0f23",
+        "accent_color": "#ba68c8",
+        "narration": "Video Creator turns structured scenes into a narrated explainer."
+      }
+    ]
+  },
+  "status": {
+    "phase": "reviewed",
+    "iteration": 2,
+    "reviews": [
+      {
+        "pass": "pass 1 - orientation",
+        "status": "passed",
+        "viewer_question": "Would I know what this is and why I should care?",
+        "result": "Opens with app context before mechanics."
+      }
+    ],
+    "artifacts": [
+      { "path": "examples/creator_demo.mp4", "type": "video", "validated": true }
+    ],
+    "mediaSummary": { "duration": 58.2, "has_video": true, "has_audio": true, "video_codec": "h264", "audio_codec": "aac" }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "videos": {
+    "creator": "examples/better_demos/creator_decision_review_demo.mp4",
+    "clip": "examples/better_demos/clip_extractor_publishable_demo.mp4",
+    "sanitizer": "examples/better_demos/sanitizer_review_first_demo.mp4",
+    "technical": "examples/better_demos/technical_explainer_studio_demo.mp4"
+  },
+  "clips": [
+    "examples/better_demos/clips/creator-video-creator-overview.mp4",
+    "examples/better_demos/clips/creator-structured-script-to-video.mp4",
+    "examples/better_demos/clips/clip-clip-extractor-overview.mp4",
+    "examples/better_demos/clips/sanitizer-meeting-sanitizer-overview.mp4",
+    "examples/better_demos/clips/technical-technical-explainer-overview.mp4"
+  ],
+  "manifest": "test/demo_manifest.yaml",
+  "script_reviews": {
+    "creator_decision_review_demo.yaml": [
+      {
+        "pass": "pass 1 - orientation",
+        "status": "passed",
+        "viewer_question": "Would I know what this is, why I should care, and what I can do with it?",
+        "result": "The script opens with app context and gives the viewer a reason to keep watching before showing mechanics."
+      },
+      {
+        "pass": "pass 2 - engagement/usefulness",
+        "status": "passed",
+        "viewer_question": "Would I know what this is, why I should care, and what I can do with it?",
+        "result": "The script opens with app context and gives the viewer a reason to keep watching before showing mechanics."
+      }
+    ],
+    "clip_extractor_publishable_demo.yaml": [
+      {
+        "pass": "pass 1 - orientation",
+        "status": "passed",
+        "viewer_question": "Would I know what this is, why I should care, and what I can do with it?",
+        "result": "The script opens with app context and gives the viewer a reason to keep watching before showing mechanics."
+      },
+      {
+        "pass": "pass 2 - engagement/usefulness",
+        "status": "passed",
+        "viewer_question": "Would I know what this is, why I should care, and what I can do with it?",
+        "result": "The script opens with app context and gives the viewer a reason to keep watching before showing mechanics."
+      }
+    ],
+    "sanitizer_review_first_demo.yaml": [
+      {
+        "pass": "pass 1 - orientation",
+        "status": "passed",
+        "viewer_question": "Would I know what this is, why I should care, and what I can do with it?",
+        "result": "The script opens with app context and gives the viewer a reason to keep watching before showing mechanics."
+      },
+      {
+        "pass": "pass 2 - engagement/usefulness",
+        "status": "passed",
+        "viewer_question": "Would I know what this is, why I should care, and what I can do with it?",
+        "result": "The script opens with app context and gives the viewer a reason to keep watching before showing mechanics."
+      }
+    ],
+    "technical_explainer_studio_demo.yaml": [
+      {
+        "pass": "pass 1 - orientation",
+        "status": "passed",
+        "viewer_question": "Would I know what this is, why I should care, and what I can do with it?",
+        "result": "The script opens with app context and gives the viewer a reason to keep watching before showing mechanics."
+      },
+      {
+        "pass": "pass 2 - engagement/usefulness",
+        "status": "passed",
+        "viewer_question": "Would I know what this is, why I should care, and what I can do with it?",
+        "result": "The script opens with app context and gives the viewer a reason to keep watching before showing mechanics."
+      }
+    ]
+  }
+}

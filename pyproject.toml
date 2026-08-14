@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ktv"
+version = "0.1.0"
+description = "KTV — unified object model, SDK, and review-first orchestration for Guidance Video Tools"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "pyyaml>=6.0",
+  "jsonschema>=4.0",
+]
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.0"]
+render = [
+  "Pillow>=9.0",
+  "numpy>=1.21",
+  "edge-tts>=6.1",
+  "moviepy>=1.0",
+  "opencv-python>=4.8",
+  "playwright>=1.45",
+]
+
+[project.scripts]
+ktv = "ktv.cli:main"
+
+[tool.setuptools]
+packages = ["ktv", "ktv.adapters"]
