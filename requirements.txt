@@ -1,10 +1,10 @@
-Pillow>=9.0
-numpy>=1.21
+Pillow==13.0.0
+numpy==2.5.5
 pyyaml>=6.0
 jsonschema>=4.0
 edge-tts>=6.1
 streamlit>=1.30
 requests>=2.28
-moviepy>=1.0
-opencv-python>=4.8
+moviepy @ git+https://github.com/DarbotLM/moviepy.git@7ad3fbd63c8f691bd411f47c336374b306d6b77f
+opencv-python==5.1.0.95
 playwright>=1.45

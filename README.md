@@ -17,8 +17,8 @@ The app does deterministic media work. The skills help you get the YAML, timesta
 git clone https://github.com/dayour/gvtool
 cd gvtool
 
-python -m venv .venv
-.venv\Scripts\activate
+py -3.15 -m venv .venv315
+.venv315\Scripts\activate
 
 pip install -r requirements.txt
 python -m playwright install chromium
@@ -437,15 +437,21 @@ flowchart TB
 
 ## Prerequisites
 
-The [dependency upgrade map](docs/dependency-upgrades.json) records declared ranges, registry candidates, compatibility risks, and staged upgrade gates. Candidate versions are not yet approved pins.
+The [dependency upgrade map](docs/dependency-upgrades.json) records approved media pins, remaining upgrade candidates, compatibility risks, and staged upgrade gates.
 
-- **Python 3.10+**
+- **Python 3.15+** for the hub and render dependencies. The dependency-light KTV core still supports Python 3.10+.
+- **Git** on PATH to install the commit-pinned [DarbotLM MoviePy fork](https://github.com/DarbotLM/moviepy). This `2.2.1+darbot.1` build supports Pillow 13; upstream MoviePy 2.2.1 does not.
 - **FFmpeg and FFprobe** on PATH
   - Windows: `winget install Gyan.FFmpeg`
   - macOS: `brew install ffmpeg`
 - **Playwright Chromium** for guided web-tour capture
   - `python -m playwright install chromium`
 - Optional: **Node.js** if you want to use `npm test` as the smoke-test wrapper
+
+The media profile pins Pillow 13.0.0, NumPy 2.5.5, and OpenCV Python 5.1.0.95.
+`launch.cmd` selects Python 3.15 and uses `.venv315`, leaving any older `.venv`
+untouched. After activating `.venv315`, the existing CLI and test commands use
+the upgraded environment.
 
 If FFmpeg was installed while your shell was open on Windows, refresh PATH:
 

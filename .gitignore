@@ -16,6 +16,8 @@ _verify_*
 !assets/*.png
 
 # Python
+.venv/
+.venv315/
 __pycache__/
 *.pyc
 *.pyo

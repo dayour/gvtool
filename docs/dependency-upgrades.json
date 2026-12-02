@@ -1,8 +1,89 @@
 {
   "reviewed_on": "2026-12-02",
-  "status": "mapping_only",
+  "status": "media_upgrade_validated",
   "scope": "Python application, KTV extras, bootstrap tooling, npm development dependency, and external runtimes",
-  "policy": "Registry versions are candidates, not approved pins. No dependencies or runtime code were changed during this review.",
+  "policy": "The four requested media dependencies are approved pins. Other registry versions remain candidates, not approved pins. The baseline records the initial review, not the current installation.",
+  "media_upgrade": {
+    "python_minimum": "3.15",
+    "environment": ".venv315",
+    "preserved_environment": ".venv",
+    "moviepy": {
+      "upstream_base": "v2.2.1",
+      "distribution_version": "2.2.1+darbot.1",
+      "repository": "https://github.com/DarbotLM/moviepy",
+      "checkout": "G:\\moviepy",
+      "branch": "python315-pillow13",
+      "commit": "7ad3fbd63c8f691bd411f47c336374b306d6b77f",
+      "clone_verification": {
+        "initial_source_commit": "211e4b15f6ce4f34a6a9efbfff40590e43a68f77",
+        "source_files": 426,
+        "checkout_files": 426,
+        "source_bytes": 98499308,
+        "checkout_bytes": 98499308,
+        "blob_hash_mismatches": 0,
+        "note": "The initial upstream default-branch checkout was verified before selecting the v2.2.1 release base."
+      },
+      "python_requirement": ">=3.15",
+      "pillow_requirement": ">=13.0.0,<14",
+      "numpy_requirement": ">=2.5.5,<3",
+      "imageio_ffmpeg_requirement": ">=0.6.0,<0.7",
+      "notes": [
+        "A local version suffix distinguishes the patched build from upstream 2.2.1.",
+        "The imageio-ffmpeg 0.6.x bound preserves rotation and transparent WebM behavior; the 0.8.2 bundle with FFmpeg 9.0.2 failed four existing media tests.",
+        "The NumPy reader uses reshape instead of deprecated direct shape assignment.",
+        "Python 3.15-compatible test, lint, documentation, CI, and container configuration is included."
+      ],
+      "validation": {
+        "python": "3.15.2",
+        "suite": {"passed": 614, "skipped": 7, "expected_failures": 1},
+        "post_format_reader_and_text_suite": {"passed": 31, "expected_failures": 1},
+        "black_flake8_isort": "passed for changed Python files",
+        "wheel_build": "passed",
+        "ci": {
+          "url": "https://github.com/DarbotLM/moviepy/actions/runs/46819263422",
+          "status": "passed",
+          "python": "3.15",
+          "platforms": ["Windows", "Linux", "macOS"]
+        },
+        "documentation_build": "completed with existing upstream documentation warnings and a malformed directive; generated source changes were not retained"
+      }
+    },
+    "gvtool_validation": {
+      "python": "3.15.2",
+      "installed": {
+        "Pillow": "13.0.0",
+        "numpy": "2.5.5",
+        "moviepy": "2.2.1+darbot.1",
+        "opencv-python": "5.1.0.95"
+      },
+      "pip_check": "passed",
+      "moviepy_git_provenance": "verified against the pinned commit",
+      "existing_unittests": {"passed": 23},
+      "existing_media_smoke": "passed",
+      "streamlit_app_test": {"pages": 6, "exceptions": 0},
+      "launcher": {
+        "python_selection": "3.15",
+        "environment": ".venv315",
+        "requirements_install": "passed",
+        "chromium_install": "passed",
+        "health_http_status": 200,
+        "page_http_status": 200,
+        "temporary_server_stopped": true
+      },
+      "representative_media": [
+        "OpenCV/Pillow/NumPy lossless image round trip",
+        "Screenshot annotation",
+        "MoviePy encode/decode",
+        "GVTool creator render with audio/video stream validation",
+        "NumPy-based layout detection"
+      ],
+      "not_checked": [
+        "Live Edge or Rocky narration services",
+        "Browser walkthrough capture",
+        "PowerPoint COM export"
+      ]
+    }
+  },
   "baseline": {
     "python_contract": ">=3.10",
     "local_venv_python": "3.12.10",
@@ -43,27 +124,27 @@
   "packages": [
     {
       "name": "Pillow",
-      "declared": ">=9.0",
+      "declared": "==13.0.0",
       "manifests": ["requirements.txt:1", "pyproject.toml:19"],
       "registry_latest": "13.0.0",
       "latest_requires_python": ">=3.11",
-      "observed_resolver_candidate": "11.3.0",
+      "initial_resolver_candidate": "11.3.0",
       "usage": ["creator\\video_creator.py:43", "creator\\web_walkthrough.py:44", "sanitizer\\meeting_editor.py:48", "scripts\\generate_evaluation_learning_series.py:13"],
       "priority": "P1",
-      "action": "Remove or isolate the unused MoviePy dependency before evaluating Pillow 13 on Python 3.11+. Retain a compatible branch if Python 3.10 remains supported.",
-      "risk": "MoviePy 2.2.1 requires pillow>=9.2.0,<12.0; the fallback from Pillow 13 to 11.3 in the log is normal resolver behavior, not an installation error.",
+      "action": "Retain the approved 13.0.0 pin and the compatible MoviePy fork.",
+      "risk": "Upstream MoviePy 2.2.1 requires pillow>=9.2.0,<12.0; replacing the fork with the upstream distribution would reintroduce the conflict.",
       "gates": ["Slide and screenshot annotation rendering", "Font fallback and text layout", "Layout detection"]
     },
     {
       "name": "numpy",
-      "declared": ">=1.21",
+      "declared": "==2.5.5",
       "manifests": ["requirements.txt:2", "pyproject.toml:20"],
       "registry_latest": "2.5.5",
       "latest_requires_python": ">=3.12",
       "usage": ["sanitizer\\meeting_editor.py:47", "sanitizer\\meeting_editor.py:168", "creator\\video_creator.py:44"],
       "priority": "P1",
-      "action": "Evaluate NumPy 2.5.5 for the Python 3.12+ lane; define older-Python resolution separately rather than raising the minimum to 2.5.5 globally.",
-      "risk": "OpenCV 5.1.0.95 requires NumPy >=2 on Python >=3.9. NumPy's major upgrade and native wheels should be evaluated with image/layout behavior.",
+      "action": "Retain the approved 2.5.5 pin in the Python 3.15 media profile.",
+      "risk": "The media profile no longer supports older Python versions. The dependency-light KTV core remains independently installable on Python 3.10+.",
       "gates": ["Layout detection on representative frames", "Image array operations"]
     },
     {
@@ -116,38 +197,38 @@
     {
       "name": "requests",
       "declared": ">=2.28",
-      "manifests": ["requirements.txt:7"],
+      "manifests": ["requirements.txt:7", "pyproject.toml:25"],
       "registry_latest": "2.34.2",
       "latest_requires_python": ">=3.10",
       "usage": ["creator\\narration.py:14", "creator\\music.py:18", "app.py:812"],
       "priority": "P1",
-      "action": "Evaluate 2.34.2 and add Requests to the render extra when aligning manifests.",
-      "risk": "pyproject.toml render omits this direct import. A render-only installation cannot rely on Streamlit bringing Requests transitively.",
+      "action": "Requests is now declared in the render extra; retain the existing >=2.28 range pending a separate HTTP dependency decision.",
+      "risk": "A render-only installation must not rely on Streamlit bringing Requests transitively.",
       "gates": ["Existing voice-provider suite", "Render-module imports in an isolated render-only installation"]
     },
     {
       "name": "moviepy",
-      "declared": ">=1.0",
+      "declared": "moviepy @ git+https://github.com/DarbotLM/moviepy.git@7ad3fbd63c8f691bd411f47c336374b306d6b77f",
       "manifests": ["requirements.txt:8", "pyproject.toml:22"],
       "registry_latest": "2.2.1",
       "latest_requires_python": null,
       "usage": [],
       "priority": "P0",
-      "action": "Candidate for removal from both manifests after confirming no supported downstream workflow depends on this implicit installation.",
-      "risk": "No tracked source references found. Current video assembly invokes FFmpeg directly. MoviePy introduces the Pillow<12 cap and decorator, imageio, imageio_ffmpeg, proglog, python-dotenv, and tqdm dependencies.",
-      "gates": ["Existing media smoke test", "Representative creator render without MoviePy installed"]
+      "action": "Retained and upgraded at the user's request; consume the immutable Python 3.15/Pillow 13 fork commit.",
+      "risk": "No tracked GVTool source references found; the retained package is also validated independently through its upstream suite. Its Git URL requires Git and network access on fresh installs.",
+      "gates": ["Existing media smoke test", "Representative creator render", "Fork suite and install provenance"]
     },
     {
       "name": "opencv-python",
-      "declared": ">=4.8",
+      "declared": "==5.1.0.95",
       "manifests": ["requirements.txt:9", "pyproject.toml:23"],
       "registry_latest": "5.1.0.95",
       "latest_requires_python": ">=3.6",
       "usage": [],
       "priority": "P0",
-      "action": "Candidate for removal from both manifests after confirming downstream expectations.",
-      "risk": "No tracked cv2/OpenCV source references found. Avoid taking an unused 4.x to 5.x native dependency upgrade; its Python metadata alone does not establish wheel or NumPy compatibility.",
-      "gates": ["Existing media smoke test", "Representative layout detection without OpenCV installed"]
+      "action": "Retained and pinned to 5.1.0.95 at the user's request.",
+      "risk": "No tracked cv2/OpenCV source references found. Validate a real image decode/encode and NumPy interaction in addition to the GVTool media paths.",
+      "gates": ["Existing media smoke test", "Representative layout detection", "Native cv2 image round trip"]
     },
     {
       "name": "playwright",
@@ -187,7 +268,7 @@
     }
   ],
   "bootstrap": {
-    "source": "launch.cmd:42",
+    "source": "launch.cmd:58",
     "registry_candidates": {"pip": "26.3", "setuptools": "84.2.1", "wheel": "0.48.0", "packaging": "26.4"},
     "priority": "P1",
     "action": "Separate deliberate bootstrap updates from ordinary launches and record a validated toolchain profile.",
@@ -205,7 +286,7 @@
     },
     {
       "name": "Playwright Chromium",
-      "usage": ["creator\\web_walkthrough.py:145", "launch.cmd:58"],
+      "usage": ["creator\\web_walkthrough.py:145", "launch.cmd:74"],
       "action": "Track the browser revision with the Playwright package and surface capture readiness independently of Streamlit startup."
     },
     {
@@ -217,9 +298,9 @@
   "upgrade_sequence": [
     {
       "phase": 1,
-      "status": "proposed",
-      "work": "Confirm MoviePy/OpenCV removal; align render Requests; establish the Python support matrix and one dependency source of truth.",
-      "exit": "Existing behavior works in an isolated environment without stale dependencies; Python 3.10 support is preserved unless explicitly changed."
+      "status": "done",
+      "work": "Retain and pin all four requested media dependencies; use the Python 3.15 MoviePy fork, align render Requests, and preserve the older local environment.",
+      "exit": "Existing behavior works in the isolated Python 3.15 media environment; the KTV-only core retains Python 3.10 support."
     },
     {
       "phase": 2,
