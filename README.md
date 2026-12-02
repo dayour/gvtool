@@ -437,6 +437,8 @@ flowchart TB
 
 ## Prerequisites
 
+The [dependency upgrade map](docs/dependency-upgrades.json) records declared ranges, registry candidates, compatibility risks, and staged upgrade gates. Candidate versions are not yet approved pins.
+
 - **Python 3.10+**
 - **FFmpeg and FFprobe** on PATH
   - Windows: `winget install Gyan.FFmpeg`

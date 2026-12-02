@@ -1,0 +1,243 @@
+{
+  "reviewed_on": "2026-12-02",
+  "status": "mapping_only",
+  "scope": "Python application, KTV extras, bootstrap tooling, npm development dependency, and external runtimes",
+  "policy": "Registry versions are candidates, not approved pins. No dependencies or runtime code were changed during this review.",
+  "baseline": {
+    "python_contract": ">=3.10",
+    "local_venv_python": "3.12.10",
+    "path_python": "3.14",
+    "local_ffmpeg": "9.1",
+    "local_node": "26.13.1",
+    "installed_at_initial_inspection": {
+      "pip": "26.3",
+      "setuptools": "84.2.1",
+      "wheel": "0.48.0",
+      "packaging": "26.4"
+    },
+    "application_install_confirmed": false,
+    "notes": [
+      "The supplied log ends during downloads, not after a successful application installation.",
+      "All ten requirements.txt entries have lower bounds only; there is no tracked Python lock or constraints file.",
+      "package-lock.json locks the npm graph; the Python graph remains resolver-dependent.",
+      "launch.cmd upgrades bootstrap tooling on every invocation, but pip install -r does not necessarily upgrade already-satisfying application packages.",
+      "An existing Python 3.12 venv is reused even though python on PATH is 3.14. A fresh venv can therefore resolve a different graph."
+    ]
+  },
+  "evidence": {
+    "registry": "Latest-version JSON metadata fetched from https://pypi.org/pypi/<package>/json; npm view pptxgenjs version engines --json.",
+    "source_scope": "Tracked application, SDK, scripts, tests, manifests, and documentation; installed third-party sources excluded.",
+    "resolver": {
+      "status": "passed",
+      "target": "Windows CPython 3.12.10",
+      "resolved_distributions": 55,
+      "mode": "pip install --dry-run --ignore-installed --only-binary=:all: -r requirements.txt",
+      "meaning": "Current requirements resolve with binary distributions. This does not establish runtime compatibility.",
+      "not_checked": [
+        "Python 3.10, 3.11, 3.13, or 3.14 resolution",
+        "KTV mcp extra resolution",
+        "Application imports, rendering, UI behavior, or live TTS with candidate versions"
+      ]
+    }
+  },
+  "packages": [
+    {
+      "name": "Pillow",
+      "declared": ">=9.0",
+      "manifests": ["requirements.txt:1", "pyproject.toml:19"],
+      "registry_latest": "13.0.0",
+      "latest_requires_python": ">=3.11",
+      "observed_resolver_candidate": "11.3.0",
+      "usage": ["creator\\video_creator.py:43", "creator\\web_walkthrough.py:44", "sanitizer\\meeting_editor.py:48", "scripts\\generate_evaluation_learning_series.py:13"],
+      "priority": "P1",
+      "action": "Remove or isolate the unused MoviePy dependency before evaluating Pillow 13 on Python 3.11+. Retain a compatible branch if Python 3.10 remains supported.",
+      "risk": "MoviePy 2.2.1 requires pillow>=9.2.0,<12.0; the fallback from Pillow 13 to 11.3 in the log is normal resolver behavior, not an installation error.",
+      "gates": ["Slide and screenshot annotation rendering", "Font fallback and text layout", "Layout detection"]
+    },
+    {
+      "name": "numpy",
+      "declared": ">=1.21",
+      "manifests": ["requirements.txt:2", "pyproject.toml:20"],
+      "registry_latest": "2.5.5",
+      "latest_requires_python": ">=3.12",
+      "usage": ["sanitizer\\meeting_editor.py:47", "sanitizer\\meeting_editor.py:168", "creator\\video_creator.py:44"],
+      "priority": "P1",
+      "action": "Evaluate NumPy 2.5.5 for the Python 3.12+ lane; define older-Python resolution separately rather than raising the minimum to 2.5.5 globally.",
+      "risk": "OpenCV 5.1.0.95 requires NumPy >=2 on Python >=3.9. NumPy's major upgrade and native wheels should be evaluated with image/layout behavior.",
+      "gates": ["Layout detection on representative frames", "Image array operations"]
+    },
+    {
+      "name": "pyyaml",
+      "declared": ">=6.0",
+      "manifests": ["requirements.txt:3", "pyproject.toml:12"],
+      "registry_latest": "6.0.4",
+      "latest_requires_python": ">=3.10",
+      "usage": ["ktv\\io.py:15", "sanitizer\\instructions.py:13", "creator\\video_creator.py:50", "app.py:20"],
+      "priority": "P1",
+      "action": "Evaluate 6.0.4 in the core dependency lane, keeping requirements and project metadata aligned.",
+      "gates": ["Existing KTV framework suite", "Example YAML loading and round trips"]
+    },
+    {
+      "name": "jsonschema",
+      "declared": ">=4.0",
+      "manifests": ["requirements.txt:4", "pyproject.toml:13"],
+      "registry_latest": "4.26.0",
+      "latest_requires_python": ">=3.10",
+      "usage": ["ktv\\validate.py:7"],
+      "priority": "P1",
+      "action": "Evaluate 4.26.0 with the Draft202012Validator-based schema path.",
+      "risk": "The broad declared range does not identify a tested minimum; validate the supported floor separately from latest.",
+      "gates": ["Existing KTV framework suite", "Valid and invalid ktv/v1 documents"]
+    },
+    {
+      "name": "edge-tts",
+      "declared": ">=6.1",
+      "manifests": ["requirements.txt:5", "pyproject.toml:21"],
+      "registry_latest": "7.4.2",
+      "latest_requires_python": ">=3.9",
+      "usage": ["creator\\narration.py:17", "creator\\narration.py:63"],
+      "priority": "P2",
+      "action": "Evaluate 7.4.2 as a separate narration upgrade, including its aiohttp dependency lane.",
+      "risk": "6.x to 7.x is a major upgrade; offline mocked voice tests do not establish remote service compatibility.",
+      "gates": ["Existing voice-provider suite", "Live Edge narration sample with rate and pitch", "ffprobe validation of generated audio"]
+    },
+    {
+      "name": "streamlit",
+      "declared": ">=1.30",
+      "manifests": ["requirements.txt:6"],
+      "registry_latest": "1.68.0",
+      "latest_requires_python": ">=3.11",
+      "usage": ["app.py:12"],
+      "priority": "P2",
+      "action": "Evaluate 1.68.0 in the UI lane; retain older-Python compatibility or explicitly revise the Python contract.",
+      "risk": "Large transitive graph: pandas<4, pyarrow<27 excluding 25.0.0, protobuf<8, altair<7, plus Starlette/Uvicorn. Resolver success does not establish hub behavior.",
+      "gates": ["Visible-browser review of every hub tool and Test Gallery", "Uploads, previews, session state, and downloads"]
+    },
+    {
+      "name": "requests",
+      "declared": ">=2.28",
+      "manifests": ["requirements.txt:7"],
+      "registry_latest": "2.34.2",
+      "latest_requires_python": ">=3.10",
+      "usage": ["creator\\narration.py:14", "creator\\music.py:18", "app.py:812"],
+      "priority": "P1",
+      "action": "Evaluate 2.34.2 and add Requests to the render extra when aligning manifests.",
+      "risk": "pyproject.toml render omits this direct import. A render-only installation cannot rely on Streamlit bringing Requests transitively.",
+      "gates": ["Existing voice-provider suite", "Render-module imports in an isolated render-only installation"]
+    },
+    {
+      "name": "moviepy",
+      "declared": ">=1.0",
+      "manifests": ["requirements.txt:8", "pyproject.toml:22"],
+      "registry_latest": "2.2.1",
+      "latest_requires_python": null,
+      "usage": [],
+      "priority": "P0",
+      "action": "Candidate for removal from both manifests after confirming no supported downstream workflow depends on this implicit installation.",
+      "risk": "No tracked source references found. Current video assembly invokes FFmpeg directly. MoviePy introduces the Pillow<12 cap and decorator, imageio, imageio_ffmpeg, proglog, python-dotenv, and tqdm dependencies.",
+      "gates": ["Existing media smoke test", "Representative creator render without MoviePy installed"]
+    },
+    {
+      "name": "opencv-python",
+      "declared": ">=4.8",
+      "manifests": ["requirements.txt:9", "pyproject.toml:23"],
+      "registry_latest": "5.1.0.95",
+      "latest_requires_python": ">=3.6",
+      "usage": [],
+      "priority": "P0",
+      "action": "Candidate for removal from both manifests after confirming downstream expectations.",
+      "risk": "No tracked cv2/OpenCV source references found. Avoid taking an unused 4.x to 5.x native dependency upgrade; its Python metadata alone does not establish wheel or NumPy compatibility.",
+      "gates": ["Existing media smoke test", "Representative layout detection without OpenCV installed"]
+    },
+    {
+      "name": "playwright",
+      "declared": ">=1.45",
+      "manifests": ["requirements.txt:10", "pyproject.toml:24"],
+      "registry_latest": "1.65.3",
+      "latest_requires_python": ">=3.10",
+      "usage": ["creator\\web_walkthrough.py:142"],
+      "priority": "P2",
+      "action": "Upgrade package and its matching Chromium revision together in the capture lane.",
+      "risk": "launch.cmd treats browser installation as best effort, allowing a successful app startup with unavailable capture. Current capture hard-codes headless=True; do not invoke it for UI review without explicit headless approval.",
+      "gates": ["Matching Chromium installation", "Approved visible-browser capture review", "Screenshot annotations and walkthrough media validation"]
+    },
+    {
+      "name": "mcp",
+      "declared": ">=1.0",
+      "manifests": ["pyproject.toml:17"],
+      "registry_latest": "2.3.0",
+      "latest_requires_python": ">=3.10",
+      "usage": ["ktv\\mcp_server.py:73"],
+      "priority": "P2",
+      "action": "Review 2.x migration before permitting it in a validated MCP profile; the current unbounded extra already allows it.",
+      "risk": "FastMCP import, add_tool registration, and server.run transport compatibility need explicit validation. Latest metadata adds mcp-types==2.3.0 and requires jsonschema>=4.20.0.",
+      "gates": ["Isolated mcp extra resolution", "Real MCP client initialization, tool listing, and audit invocation"]
+    },
+    {
+      "name": "pptxgenjs",
+      "declared": "^4.0.1",
+      "manifests": ["package.json", "package-lock.json"],
+      "locked": "4.0.1",
+      "registry_latest": "4.0.1",
+      "usage": [],
+      "priority": "P3",
+      "action": "No direct upgrade available at review time. Confirm why this development dependency is retained before changing its lock graph.",
+      "risk": "No tracked JavaScript sources or pptxgenjs calls found. npm test wraps a Python smoke test and does not exercise this dependency.",
+      "gates": ["Identify an owning workflow before retaining, removing, or upgrading"]
+    }
+  ],
+  "bootstrap": {
+    "source": "launch.cmd:42",
+    "registry_candidates": {"pip": "26.3", "setuptools": "84.2.1", "wheel": "0.48.0", "packaging": "26.4"},
+    "priority": "P1",
+    "action": "Separate deliberate bootstrap updates from ordinary launches and record a validated toolchain profile.",
+    "notes": [
+      "These four versions match the supplied successful bootstrap installation.",
+      "Packaging is pulled by wheel>=0.48.0 through packaging>=24.0, not directly declared by GVTools.",
+      "The build-system requires setuptools>=68 independently of launch.cmd."
+    ]
+  },
+  "external_dependencies": [
+    {
+      "name": "FFmpeg / FFprobe",
+      "usage": ["sanitizer\\media_pipeline.py", "creator\\video_creator.py", "creator\\narration.py"],
+      "action": "Record executable paths, versions, and required codecs/filters in the validated runtime profile. MoviePy's imageio_ffmpeg does not replace these PATH-based executables."
+    },
+    {
+      "name": "Playwright Chromium",
+      "usage": ["creator\\web_walkthrough.py:145", "launch.cmd:58"],
+      "action": "Track the browser revision with the Playwright package and surface capture readiness independently of Streamlit startup."
+    },
+    {
+      "name": "pywin32 and Microsoft PowerPoint",
+      "usage": ["app.py:538", "app.py:540"],
+      "action": "Document or declare a Windows-only optional PowerPoint-export capability. win32com is currently undeclared and the feature degrades when it is absent; the desktop PowerPoint application is also required."
+    }
+  ],
+  "upgrade_sequence": [
+    {
+      "phase": 1,
+      "status": "proposed",
+      "work": "Confirm MoviePy/OpenCV removal; align render Requests; establish the Python support matrix and one dependency source of truth.",
+      "exit": "Existing behavior works in an isolated environment without stale dependencies; Python 3.10 support is preserved unless explicitly changed."
+    },
+    {
+      "phase": 2,
+      "status": "proposed",
+      "work": "Validate core YAML/schema/HTTP candidates, then Pillow/NumPy with representative media; generate reproducible platform/Python-specific locks or constraints from the approved graph.",
+      "exit": "python -m unittest discover -s test -p test_*.py and python test\\smoke_media_pipeline.py pass; representative creator/layout behavior is reviewed."
+    },
+    {
+      "phase": 3,
+      "status": "proposed",
+      "work": "Upgrade Streamlit, Edge TTS, Playwright plus Chromium, and MCP in separate coherent iterations.",
+      "exit": "UI, live narration, approved browser capture, and real MCP protocol gates pass in their respective profiles."
+    },
+    {
+      "phase": 4,
+      "status": "proposed",
+      "work": "Make launcher installs reproducible, distinguish setup from launch, and record FFmpeg/browser/optional PowerPoint prerequisites.",
+      "exit": "Fresh and reused environments produce the intended dependency graph and report missing optional capabilities clearly."
+    }
+  ]
+}
